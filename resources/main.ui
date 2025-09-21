@@ -1,0 +1,121 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<interface>
+  <requires lib="gtk" version="4.0"/>
+  <object class="GtkApplicationWindow" id="main_window">
+    <property name="title">Clean Slate Pro (GTK)</property>
+    <property name="default-width">900</property>
+    <property name="default-height">700</property>
+    <child>
+      <object class="GtkBox">
+        <property name="orientation">vertical</property>
+        <child>
+          <object class="GtkHeaderBar">
+            <property name="title-widget">
+              <object class="GtkLabel">
+                <property name="label">Clean Slate Pro</property>
+                <property name="css-classes">title</property>
+              </object>
+            </property>
+          </object>
+        </child>
+        <child>
+          <object class="GtkStack" id="stack">
+            <property name="vexpand">true</property>
+            <property name="transition-type">slide-left-right</property>
+            <child>
+              <object class="GtkStackPage">
+                <property name="name">devices</property>
+                <property name="title">Devices</property>
+                <property name="child">
+                  <object class="GtkBox">
+                    <property name="orientation">vertical</property>
+                    <property name="margin-top">20</property>
+                    <property name="margin-bottom">20</property>
+                    <property name="margin-start">20</property>
+                    <property name="margin-end">20</property>
+                    <property name="spacing">15</property>
+                    <child>
+                      <object class="GtkBox">
+                        <child>
+                          <object class="GtkLabel">
+                            <property name="label">Device Management</property>
+                            <property name="halign">start</property>
+                            <property name="css-classes">view-title</property>
+                          </object>
+                        </child>
+                        <child>
+                          <object class="GtkButton" id="refresh_button">
+                            <property name="label">🔄 Refresh</property>
+                            <property name="halign">end</property>
+                            <property name="hexpand">true</property>
+                          </object>
+                        </child>
+                      </object>
+                    </child>
+                    <child>
+  <object class="GtkScrolledWindow" id="scrolled_window">
+    <property name="vexpand">true</property>
+  </object>
+</child>
+                    <child>
+                      <object class="GtkBox">
+                        <property name="css-classes">danger-zone</property>
+                        <property name="halign">center</property>
+                        <property name="spacing">20</property>
+                        <child>
+                          <object class="GtkLabel">
+                            <property name="label">⚠️ DANGER ZONE</property>
+                          </object>
+                        </child>
+                        <child>
+                          <object class="GtkButton" id="wipe_button">
+                            <property name="label">🗑️ Start Secure Wipe</property>
+                            <property name="css-classes">destructive-action</property>
+                          </object>
+                        </child>
+                      </object>
+                    </child>
+                  </object>
+                </property>
+              </object>
+            </child>
+            <child>
+              <object class="GtkStackPage">
+                <property name="name">wiping</property>
+                <property name="title">Wiping</property>
+                <property name="child">
+                  <object class="GtkBox">
+                    <property name="orientation">vertical</property>
+                    <property name="halign">center</property>
+                    <property name="valign">center</property>
+                    <property name="spacing">20</property>
+                    <child>
+                      <object class="GtkLabel">
+                        <property name="label">Secure Wiping in Progress</property>
+                        <property name="css-classes">view-title</property>
+                      </object>
+                    </child>
+                    <child>
+                      <object class="GtkLabel" id="wiping_status_label">
+                        <property name="label">Please wait...</property>
+                      </object>
+                    </child>
+                    <child>
+                      <object class="GtkProgressBar" id="wiping_progress_bar">
+                        <property name="fraction">0.0</property>
+                        <property name="show-text">true</property>
+                        <style>
+                          <class name="osd"/>
+                        </style>
+                      </object>
+                    </child>
+                  </object>
+                </property>
+              </object>
+            </child>
+          </object>
+        </child>
+      </object>
+    </child>
+  </object>
+</interface>

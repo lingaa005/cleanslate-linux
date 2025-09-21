@@ -1,0 +1,40 @@
+window {
+    background-color: #f8fafc;
+}
+
+.title {
+    font-size: 1.2em;
+    font-weight: bold;
+    color: #312e81;
+}
+
+.view-title {
+    font-size: 1.8em;
+    font-weight: bold;
+    color: #1f2937;
+}
+
+.danger-zone {
+    background-color: #fee2e2;
+    border: 2px solid #f87171;
+    border-radius: 12px;
+    padding: 10px;
+}
+
+button.destructive-action {
+    background-color: #dc2626;
+    color: white;
+    font-weight: bold;
+    border: none;
+    border-radius: 6px;
+    padding: 10px 15px;
+}
+
+button.destructive-action:hover {
+    background-color: #b91c1c;
+}
+
+progressbar > trough > progress {
+    background-image: linear-gradient(to right, #4f46e5, #7c3aed);
+    border-radius: 6px;
+}
